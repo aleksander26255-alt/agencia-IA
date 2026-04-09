@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aleksander // Nexus IA - Soluciones Digitales</title>
+    <style>
+        :root {
+            /* Paleta de azules claros y blanco */
+            --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%);
+            --accent-primary: #0369a1; /* Azul océano profesional */
+            --accent-secondary: #0ea5e9; /* Azul cielo brillante */
+            --text-main: #0c4a6e; /* Azul muy oscuro para contraste */
+            --text-muted: #475569;
+            --white: #ffffff;
+            --card-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed; /* Mantiene el fondo estático al hacer scroll */
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* --- LOGOTIPO PEQUEÑO --- */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--accent-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 900;
+            font-size: 1.2rem;
+            box-shadow: 0 3px 8px rgba(3, 105, 161, 0.2);
+        }
+
+        .logo-text { 
+            font-size: 1rem; 
+            font-weight: 800; 
+            color: var(--text-main); 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text span {
+            color: var(--accent-secondary);
+            font-weight: 400;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        nav a:hover { color: var(--accent-secondary); }
+
+        .hero {
+            text-align: center;
+            padding: 120px 20px 80px; /* Aumentado padding superior por falta de imagen */
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            color: var(--accent-primary);
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--accent-primary);
+        }
+
+        .nicho-container {
+            display: flex;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            gap: 25px;
+            padding: 0 20px;
+        }
+        
+        .nicho-card {
+            flex: 1;
+            padding: 35px;
+            border-radius: 30px;
+            background: var(--white);
+            border: 1px solid rgba(14, 165, 233, 0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+        
+        .nicho-card h3 { color: var(--accent-secondary); font-size: 1.5rem; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--white);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+            transition: 0.3s ease;
+        }
+        
+        .service-card:hover { 
+            transform: translateY(-10px);
+            background: var(--white);
+        }
+
+        .service-card h3 { color: var(--accent-primary); margin-bottom: 15px; }
+
+        .contact-section {
+            max-width: 700px;
+            margin: 100px auto;
+            padding: 60px 40px;
+            background: var(--accent-primary);
+            border-radius: 40px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(3, 105, 161, 0.3);
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .contact-link { 
+            color: white; 
+            text-decoration: none; 
+            font-weight: 700; 
+            font-size: 1.3rem;
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 15px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        .contact-link:hover { background: rgba(255,255,255,0.25); }
+
+        .btn {
+            background: var(--accent-secondary);
+            color: white; 
+            padding: 18px 45px; 
+            border-radius: 20px;
+            text-decoration: none; 
+            font-weight: 700; 
+            display: inline-block; 
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.2);
+        }
+        
+        .btn:hover { 
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(14, 165, 233, 0.3);
+        }
+
+        footer { 
+            padding: 40px; 
+            text-align: center; 
+            color: var(--text-muted); 
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nicho-container { flex-direction: column; }
+            .contact-link { font-size: 1.1rem; padding: 10px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-container">
+            <div class="logo-icon">A</div>
+            <div class="logo-text">Aleksander <span>// Nexus IA</span></div>
+        </a>
+        <nav>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Impulsa tu Negocio al Siguiente Nivel</h1>
+        <p>Expertos en automatización y marketing digital para clínicas de estética y centros educativos.</p>
+        
+        <a href="#contacto" class="btn">Empezar ahora</a>
+    </section>
+
+    <h2 class="section-title">Especialistas en tu Sector</h2>
+    <section class="nicho-container">
+        <div class="nicho-card">
+            <h3>✨ Clínicas Estéticas</h3>
+            <p>Sistemas automáticos para captar pacientes y gestionar tu agenda sin esfuerzo.</p>
+        </div>
+        <div class="nicho-card">
+            <h3>🏫 Escuelas Infantiles</h3>
+            <p>Estrategias de Meta Ads para maximizar tus matriculaciones cada curso.</p>
+        </div>
+    </section>
+
+    <h2 class="section-title">¿Cómo te ayudamos?</h2>
+    <section class="services-grid">
+        <div class="service-card">
+            <h3>🔄 Automatización</h3>
+            <p>Bots de respuesta rápida y gestión de leads para que no pierdas ni un solo cliente.</p>
+        </div>
+        <div class="service-card">
+            <h3>📊 Meta Ads (FB/IG)</h3>
+            <p>Publicidad segmentada con precisión quirúrgica para atraer a tu público ideal.</p>
+        </div>
+        <div class="service-card">
+            <h3>⚡ Personalizado</h3>
+            <p>Desarrollamos cualquier herramienta técnica que tu negocio necesite para escalar.</p>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <h2>¿Listo para crecer?</h2>
+        <p>Hablemos sobre cómo podemos optimizar tu negocio hoy mismo.</p>
+        <div class="contact-links">
+            <a href="mailto:Aleksander26255@gmail.com" class="contact-link">📧 Aleksander26255@gmail.com</a>
+            <a href="tel:+34642760286" class="contact-link">📞 +34 642 76 02 86</a>
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 Aleksander AI Automation Services.
+    </footer>
+
+</body>
+</html>
